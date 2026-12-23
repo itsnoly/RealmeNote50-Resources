@@ -1,0 +1,102 @@
+name: OTA boot images
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Download link of one OTA package"
+        required: true
+        type: string
+      android:
+        description: "Android version"
+        default: "15"
+        type: choice
+        options: ["13", "14", "15"]
+      region:
+        description: "Export or GDPR"
+        default: "Export"
+        type: choice
+        options: ["Export", "GDPR"]
+      build:
+        description: "Build name, e.g. H.10"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ota-images
+  cancel-in-progress: false
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      URL: ${{ inputs.url }}
+      ANDROID: ${{ inputs.android }}
+      REGION: ${{ inputs.region }}
+      BUILD: ${{ inputs.build }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/scripts
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install "requests>=2.31,<3"
+
+      # Partial clone without binaries: the index is complete, blobs are never fetched here
+      - name: Clone repository without binaries
+        run: |
+          git clone --filter=blob:none --no-checkout --depth 1 -q \
+            "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" repo
+          cd repo
+          git read-tree HEAD
+          # The index file must be on disk, or the script would start from an empty index
+          git checkout -q HEAD -- ota-images.json 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Stream boot.zip and vendor_boot.zip from the OTA package
+        run: |
+          python3 .github/scripts/ota_images.py --repo-root repo \
+            --android "$ANDROID" --region "$REGION" --build "$BUILD" --url "$URL"
+
+      - name: Commit only the new zips and the index
+        id: commit
+        working-directory: repo
+        run: |
+          python3 ../.github/scripts/ota_images.py --repo-root . --list-to-commit > added.txt
+          if [ -s added.txt ]; then xargs -a added.txt -d '\n' git add --; fi
+          git add -- ota-images.json
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          n=$(wc -l < added.txt | tr -d ' ')
+          TREE=$(git write-tree --missing-ok)
+          COMMIT=$(git commit-tree "$TREE" -p HEAD -m "ota: $BUILD Android $ANDROID $REGION ($n file(s))")
+          git update-ref refs/heads/main "$COMMIT"
+          git push origin HEAD:main
+          echo "$COMMIT" > ../commit.txt
+
+      - name: Run summary
+        if: always()
+        run: |
+          {
+            echo "# OTA boot images"
+            echo ""
+            echo "- Workflow version: \`${GITHUB_SHA:0:7}\`"
+            echo "- Android $ANDROID, $REGION, build $BUILD"
+            if [ -f commit.txt ]; then
+              echo "- Commit: \`$(cut -c1-7 commit.txt)\` pushed"
+            else
+              echo "- No new commit"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
