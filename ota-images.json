@@ -20,5 +20,27 @@
       }
     },
     "status": "built"
+  },
+  {
+    "dir": "boot-recovery/Android-15/GDPR/H.10",
+    "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-b7188f2cc41b7c92bb45977ef34b1770/ota/26/11/16/fb175360-4d30-475a-b480-5c7f742d898a.zip",
+    "updated_at": "2026-12-23T20:16:28Z",
+    "files": {
+      "boot.zip": {
+        "path": "boot-recovery/Android-15/GDPR/H.10/boot.zip",
+        "sha256": "c5ea27ac6cc6509484b14d0f4d550bc21f9ae9fa55cea13a61489a7a5ae29b00",
+        "bytes": 67108864,
+        "zip_bytes": 22755759,
+        "status": "written"
+      },
+      "vendor_boot.zip": {
+        "path": "boot-recovery/Android-15/GDPR/H.10/vendor_boot.zip",
+        "sha256": "f00baa8219ddfabdb92bd40cf7a6a5d9de5e6dc17f1ca9707d9898ce3bbf38b9",
+        "bytes": 104857600,
+        "zip_bytes": 32088970,
+        "status": "written"
+      }
+    },
+    "status": "built"
   }
 ]
