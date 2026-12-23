@@ -1,0 +1,134 @@
+name: Mirror boot & recovery images
+
+on:
+  # Manual only: Actions > Mirror boot & recovery images > Run workflow
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: "Maximum number of new or changed files hashed per run (0 = no limit)"
+        default: "20"
+        type: string
+      wiki_url:
+        description: "Git URL of the source wiki (read only)"
+        default: "https://github.com/itsnoly/RealmeNote50-Resources.wiki.git"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-boot-recovery
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MAX_NEW: ${{ inputs.max_new || '20' }}
+      WIKI_URL: ${{ inputs.wiki_url || 'https://github.com/itsnoly/RealmeNote50-Resources.wiki.git' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/scripts
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      # Reads the OTA page to report which download URLs are new since the last run
+      - name: Read the OTA page
+        run: |
+          rm -rf src && git clone -q --depth 1 "$WIKI_URL" src
+          gh api -H "Accept: application/vnd.github.raw" \
+            "repos/${{ github.repository }}/contents/source-state.json?ref=main" \
+            > last-state.json 2>/dev/null || echo '{}' > last-state.json
+          python3 .github/scripts/check_ota_updates.py src last-state.json "$WIKI_URL" > ota.json
+
+      # This repository holds only manifest.json and source-state.json: a shallow clone is enough
+      - name: Clone repository
+        run: |
+          git clone -q --depth 1 \
+            "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" repo
+          cd repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # This repository's own wiki: the boot/recovery page gets the links block.
+      - name: Clone this repository's wiki
+        run: |
+          git clone -q \
+            "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.wiki.git" wiki
+
+      - name: Sync from the source wiki
+        working-directory: repo
+        run: |
+          python3 ../.github/scripts/mirror_boot_recovery.py \
+            --repo-root . \
+            --max-new "$MAX_NEW" \
+            --wiki-url "$WIKI_URL" \
+            --publish-dir ../wiki \
+            --summary-file ../run-summary.md
+          # Written only after a successful sync, so a failed run is retried next time
+          python3 -c 'import json, os; json.dump({"wiki_url": os.environ["WIKI_URL"], "ota_urls": json.load(open("../ota.json"))["urls"]}, open("source-state.json", "w"), indent=2)'
+
+      - name: Commit and push the manifest
+        id: commit_push
+        working-directory: repo
+        run: |
+          git add -- manifest.json source-state.json
+          if git diff --cached --quiet; then
+            echo "No changes to the manifest."
+            exit 0
+          fi
+          n=$(git diff --cached --name-only | wc -l | tr -d ' ')
+          git commit -q -m "sync: manifest update ($n file(s))"
+          git push origin HEAD:main
+          git rev-parse HEAD > ../commit.txt
+
+      - name: Push the links block to the wiki
+        id: wiki_push
+        working-directory: wiki
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Wiki unchanged."
+            exit 0
+          fi
+          git add -A
+          git commit -m "docs: update tracked boot/recovery builds"
+          git push origin HEAD
+          echo "pushed" > ../wiki-pushed.txt
+
+      - name: Run summary
+        if: always()
+        run: |
+          NEW_COUNT=$(python3 -c "import json; print(len(json.load(open('ota.json'))['new_urls']))")
+          {
+            echo "# Mirror boot & recovery"
+            echo ""
+            echo "- Workflow version: \`${GITHUB_SHA:0:7}\`"
+            echo "- Source wiki: \`$WIKI_URL\`"
+            echo "- Mode: manifest only (no binaries stored)"
+            echo "- OTA download URLs on the page: $(python3 -c "import json; print(len(json.load(open('ota.json'))['urls']))")"
+            echo "- New OTA URLs since the last run: $NEW_COUNT"
+            if [ "$NEW_COUNT" -gt 0 ]; then
+              python3 -c "import json; [print('  - ' + u) for u in json.load(open('ota.json'))['new_urls']]"
+            fi
+            if [ -f commit.txt ]; then
+              echo "- Repository: manifest commit \`$(cut -c1-7 commit.txt)\` pushed"
+            else
+              echo "- Repository: no manifest change"
+            fi
+            if [ -f wiki-pushed.txt ]; then
+              echo "- Wiki links block: updated"
+            elif [ "${{ steps.wiki_push.outcome }}" = "failure" ]; then
+              echo "- Wiki links block: **failed to push**"
+            else
+              echo "- Wiki links block: unchanged"
+            fi
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f run-summary.md ]; then cat run-summary.md >> "$GITHUB_STEP_SUMMARY"; fi
