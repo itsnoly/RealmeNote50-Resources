@@ -513,7 +513,9 @@ def apply_plan(text: str, plan: Plan, always_bump: bool) -> str:
     by_position = {d.link.match.start(): d for d in plan.decisions}
 
     def rewrite(m: re.Match) -> str:
-        d = by_position[m.start()]
+        d = by_position.get(m.start())
+        if d is None:  # not a checked badge (e.g. Google Drive): leave it exactly as it is
+            return m.group(0)
         return rewrite_link(m, d.url, d.color)
 
     new_text = LINK_PATTERN.sub(rewrite, text)
