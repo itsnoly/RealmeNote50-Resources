@@ -1,0 +1,24 @@
+[
+  {
+    "dir": "boot-recovery/Android-15/Export/H.10",
+    "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-a5233d7f0b6b1dbd79551f96692b7a94/ota/26/11/16/775b79ad-fcf6-4638-b1af-275726f991a5.zip",
+    "updated_at": "2026-12-23T20:13:26Z",
+    "files": {
+      "boot.zip": {
+        "path": "boot-recovery/Android-15/Export/H.10/boot.zip",
+        "sha256": "762d7515ee18be4ffcda9ea2234beb18cd3f42e11a644debfcf4ffa9b1a4ced1",
+        "bytes": 67108864,
+        "zip_bytes": 22755432,
+        "status": "written"
+      },
+      "vendor_boot.zip": {
+        "path": "boot-recovery/Android-15/Export/H.10/vendor_boot.zip",
+        "sha256": "d2b496abbc6cd942bbea27c7cc214971fec996f317beb17fd755064db87c58de",
+        "bytes": 104857600,
+        "zip_bytes": 32088851,
+        "status": "written"
+      }
+    },
+    "status": "built"
+  }
+]
