@@ -1,0 +1,20 @@
+{
+  "Android-15/Export/H.08/boot.zip": {
+    "url": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.08/boot.zip",
+    "size": 22780342,
+    "etag": "\"dc87600264578e060dd83d1f6cbc5c83d7d3b8e99b2e8b430853faec9193a7f3\"",
+    "sha256": "c4271d4bbcf8f59b2c84fa892fd78568a953720e204c9f6b5700313244d95186",
+    "first_seen": "2026-12-23T01:05:29Z",
+    "last_checked": "2026-12-23T01:05:29Z",
+    "status": "ok"
+  },
+  "Android-15/Export/H.08/vendor_boot.zip": {
+    "url": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.08/vendor_boot.zip",
+    "size": 32090444,
+    "etag": "\"578d91f940b2c278526c709ed4b9a4a6b60ae0efaa81b08697a4cdae7869a559\"",
+    "sha256": "9672160fb21751b5c3b80096f8345720d0ec863af561d4f9dc4f0f9026070977",
+    "first_seen": "2026-12-23T01:05:29Z",
+    "last_checked": "2026-12-23T01:05:29Z",
+    "status": "ok"
+  }
+}
