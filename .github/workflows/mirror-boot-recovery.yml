@@ -55,7 +55,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      # This repository's own wiki: the boot/recovery page gets the links block.
+      # This repository's own wiki: existing download links on the boot/recovery page are kept in sync.
       - name: Clone this repository's wiki
         run: |
           git clone -q \
@@ -98,7 +98,7 @@ jobs:
             exit 0
           fi
           git add -A
-          git commit -m "docs: update tracked boot/recovery builds"
+          git commit -m "docs: refresh boot/recovery links in place"
           git push origin HEAD
           echo "pushed" > ../wiki-pushed.txt
 
@@ -123,11 +123,11 @@ jobs:
               echo "- Repository: no manifest change"
             fi
             if [ -f wiki-pushed.txt ]; then
-              echo "- Wiki links block: updated"
+              echo "- Wiki page (existing links): updated"
             elif [ "${{ steps.wiki_push.outcome }}" = "failure" ]; then
-              echo "- Wiki links block: **failed to push**"
+              echo "- Wiki page (existing links): **failed to push**"
             else
-              echo "- Wiki links block: unchanged"
+              echo "- Wiki page (existing links): unchanged"
             fi
             echo ""
           } >> "$GITHUB_STEP_SUMMARY"
