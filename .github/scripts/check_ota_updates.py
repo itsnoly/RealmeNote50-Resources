@@ -22,7 +22,9 @@ URL_RE = re.compile(r"""https?://[^\s"'<>)]+""")
 
 def is_package_url(url: str) -> bool:
     lowered = url.lower().split("?", 1)[0]
-    return "allawnofs.com" in lowered or "drive.google.com" in lowered or lowered.endswith(".zip")
+    if "drive.google.com" in lowered or "docs.google.com" in lowered:
+        return False  # Google Drive links are ignored completely
+    return "allawnofs.com" in lowered or lowered.endswith(".zip")
 
 
 def load_state(path: pathlib.Path) -> dict:

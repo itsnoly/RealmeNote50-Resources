@@ -228,6 +228,15 @@ def find_version(text: str, position: int) -> str:
     return m.group(1).strip() if m else "UNKNOWN"
 
 
+# Google Drive links are ignored completely: never tested, never rewritten, never reported
+IGNORED_HOSTS = ("drive.google.com", "docs.google.com")
+
+
+def is_ignored(url: str) -> bool:
+    host = urlsplit(url).netloc.lower()
+    return any(host == h or host.endswith("." + h) for h in IGNORED_HOSTS)
+
+
 def extract_links(text: str) -> list[Link]:
     """Return every badge in the file, with its version, section and color."""
     # Each section starts at its header. A link belongs to the last header before it.
@@ -239,6 +248,8 @@ def extract_links(text: str) -> list[Link]:
 
     links = []
     for m in LINK_PATTERN.finditer(text):
+        if is_ignored(m.group("url")):
+            continue
         i = bisect.bisect_right(positions, m.start()) - 1
         links.append(
             Link(
