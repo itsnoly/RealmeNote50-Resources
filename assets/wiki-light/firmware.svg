@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960" role="img" aria-label="Firmware">
+  <defs>
+    <radialGradient id="cloud" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#854D0E" stop-opacity="0.9"/>
+      <stop offset="0.6" stop-color="#854D0E" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#854D0E" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="haze" x="-60%" y="-60%" width="220%" height="220%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="4" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.8 -0.25" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="cloudy"/>
+      <feGaussianBlur in="cloudy" stdDeviation="45"/>
+    </filter>
+  </defs>
+  <rect width="2400" height="960" rx="48" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="4"/>
+  <text x="240" y="310" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="6" fill="#854D0E">REALME NOTE 50 · RMX3834/EEA</text>
+  <text x="240" y="500" font-family="Helvetica, Arial, sans-serif" font-size="170" font-weight="700" fill="#1F2328">Firmware</text>
+  <rect x="240" y="570" width="160" height="12" rx="6" fill="#854D0E"/>
+  <text x="240" y="670" font-family="Helvetica, Arial, sans-serif" font-size="56" font-weight="400" fill="#57606A">Resource Center</text>
+  <g filter="url(#haze)">
+    <ellipse cx="1920" cy="480" rx="230" ry="260" fill="url(#cloud)"/>
+    <ellipse cx="1820" cy="560" rx="200" ry="180" fill="url(#cloud)" opacity="0.7"/>
+    <ellipse cx="2010" cy="400" rx="190" ry="200" fill="url(#cloud)" opacity="0.6"/>
+  </g>
+</svg>

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 960" width="2400" height="960" role="img" aria-label="Realme Note 50 Resource Center">
   <defs>
     <radialGradient id="cloud" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#F59E0B" stop-opacity="0.9"/>
-      <stop offset="0.6" stop-color="#F59E0B" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+      <stop offset="0" stop-color="#E6E600" stop-opacity="0.9"/>
+      <stop offset="0.6" stop-color="#E6E600" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#E6E600" stop-opacity="0"/>
     </radialGradient>
     <filter id="haze" x="-60%" y="-60%" width="220%" height="220%">
       <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="4" seed="11" result="n"/>
@@ -12,14 +12,14 @@
       <feGaussianBlur in="cloudy" stdDeviation="45"/>
     </filter>
   </defs>
-  <rect width="2400" height="960" rx="48" fill="#111111"/>
+  <rect width="2400" height="960" rx="48" fill="#111111" stroke="#3D444D" stroke-width="4"/>
   <g filter="url(#haze)">
     <ellipse cx="1920" cy="480" rx="230" ry="260" fill="url(#cloud)"/>
     <ellipse cx="1820" cy="560" rx="200" ry="180" fill="url(#cloud)" opacity="0.7"/>
     <ellipse cx="2010" cy="400" rx="190" ry="200" fill="url(#cloud)" opacity="0.6"/>
   </g>
-  <text x="240" y="310" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="6" fill="#F59E0B">RESOURCE CENTER · RMX3834/EEA</text>
+  <text x="240" y="310" font-family="Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="6" fill="#E6E600">RESOURCE CENTER · RMX3834/EEA</text>
   <text x="240" y="500" font-family="Helvetica, Arial, sans-serif" font-size="170" font-weight="700" fill="#FFFFFF">Realme Note 50</text>
-  <rect x="240" y="570" width="160" height="12" rx="6" fill="#F59E0B"/>
+  <rect x="240" y="570" width="160" height="12" rx="6" fill="#E6E600"/>
   <text x="240" y="670" font-family="Helvetica, Arial, sans-serif" font-size="56" font-weight="400" fill="#B6BCC8">OTA · Firmware · Boot &amp; Recovery</text>
 </svg>
