@@ -210,15 +210,6 @@ LINK_PATTERN = re.compile(
 # Section headers, e.g. name="export--android-15" and name="gdpr--android-15"
 SECTION_PATTERN = re.compile(r'name="(export|gdpr)--android-(\d+)"', re.IGNORECASE)
 
-DATE_PATTERN = re.compile(r"(Last URL check:\s*)\d{1,2}\s+[A-Za-z]{3}\s+\d{4}", re.IGNORECASE)
-
-
-def today_str() -> str:
-    """Date in the file's format, e.g. '23 Oct 2026'. Uses UTC so it matches the CI clock."""
-    now = datetime.now(timezone.utc)
-    return f"{now.day:02d} {MONTHS[now.month - 1]} {now.year}"
-
-
 def find_version(text: str, position: int) -> str:
     """Return the version (e.g. H.10) of the row that contains `position`.
 
@@ -521,7 +512,7 @@ def guard_warning(links: list[Link], plan: Plan, force: bool) -> str | None:
 
 
 def apply_plan(text: str, plan: Plan) -> str:
-    """Rewrite only the badge colors, then always update the last-check date."""
+    """Rewrite only the badge URLs and colors. The rest of the file is untouched."""
     by_position = {d.link.match.start(): d for d in plan.decisions}
 
     def rewrite(m: re.Match) -> str:
@@ -530,8 +521,7 @@ def apply_plan(text: str, plan: Plan) -> str:
             return m.group(0)
         return rewrite_link(m, d.url, d.color)
 
-    new_text = LINK_PATTERN.sub(rewrite, text)
-    return DATE_PATTERN.sub(lambda m: f"{m.group(1)}{today_str()}", new_text, count=1)
+    return LINK_PATTERN.sub(rewrite, text)
 
 
 def summary_lines(
@@ -563,7 +553,7 @@ def summary_lines(
 
 def write_commit_message(path: Path, changes: list[str]) -> None:
     """The workflow uses this message as the Wiki commit message."""
-    body = "\n".join(f"- {c}" for c in changes) or "- Updated the last-check date"
+    body = "\n".join(f"- {c}" for c in changes) or "- No badge changes"
     path.write_text(
         f"chore: update OTA link status ({len(changes)} change(s))\n\n{body}\n",
         encoding="utf-8",
