@@ -220,12 +220,24 @@ def today_str() -> str:
 
 
 def find_version(text: str, position: int) -> str:
-    """Return the version in the first cell of the table row that contains `position`."""
+    """Return the version (e.g. H.10) of the row that contains `position`.
+
+    The first non-empty text node of the row is the build code. In the table
+    layout it is the first cell; in the card layout it is the bold code inside
+    the first card.
+    """
     tr_start = text.rfind("<tr", 0, position)
     if tr_start == -1:
         return "UNKNOWN"
-    m = re.search(r"<td[^>]*>\s*([^<]+?)\s*</td>", text[tr_start:position], re.IGNORECASE)
-    return m.group(1).strip() if m else "UNKNOWN"
+    segment = text[tr_start:position]
+    first_cell = segment.find("<td")
+    if first_cell == -1:
+        return "UNKNOWN"
+    for m in re.finditer(r">([^<>]+)<", segment[first_cell:]):
+        value = m.group(1).strip()
+        if value:
+            return value
+    return "UNKNOWN"
 
 
 # Google Drive links are ignored completely: never tested, never rewritten, never reported
@@ -406,7 +418,7 @@ def format_probes(probes: list[Probe]) -> str:
 def log_result(i: int, total: int, version: str, original_url: str, res: Result) -> None:
     extra = ""
     if res.state is ONLINE and res.final_url != original_url:
-        extra = paint(f"  -> URL={host_label(url_host(res.final_url))}", GREEN)
+        extra = paint(f"  -> answered by {host_label(url_host(res.final_url))}", GREEN)
     counter = paint("[%03d/%03d]" % (i, total), GRAY)
     ver = paint("%-5s" % version, BOLD + CYAN)
     label = paint(STATE_LABEL[res.state], STATE_COLOR[res.state])
@@ -472,7 +484,7 @@ def build_plan(links: list[Link], results: dict[str, Result]) -> Plan:
     for link in links:
         res = results[link.url]
         if res.state is ONLINE:
-            color, url = COLOR_WORKING, res.final_url
+            color, url = COLOR_WORKING, res.final_url  # the original URL if it works, else the first working mirror
         elif res.state is OFFLINE:
             color, url = COLOR_DENIED, link.url
         else:
@@ -508,8 +520,8 @@ def guard_warning(links: list[Link], plan: Plan, force: bool) -> str | None:
     )
 
 
-def apply_plan(text: str, plan: Plan, always_bump: bool) -> str:
-    """Rewrite only the badges, then the date if anything changed."""
+def apply_plan(text: str, plan: Plan) -> str:
+    """Rewrite only the badge colors, then always update the last-check date."""
     by_position = {d.link.match.start(): d for d in plan.decisions}
 
     def rewrite(m: re.Match) -> str:
@@ -519,9 +531,7 @@ def apply_plan(text: str, plan: Plan, always_bump: bool) -> str:
         return rewrite_link(m, d.url, d.color)
 
     new_text = LINK_PATTERN.sub(rewrite, text)
-    if plan.changes or always_bump:
-        new_text = DATE_PATTERN.sub(lambda m: f"{m.group(1)}{today_str()}", new_text, count=1)
-    return new_text
+    return DATE_PATTERN.sub(lambda m: f"{m.group(1)}{today_str()}", new_text, count=1)
 
 
 def summary_lines(
@@ -577,8 +587,6 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> Exit:
     args = parse_args()
-    # When true, the date is updated even if no link changed
-    always_bump = env_flag("OTA_ALWAYS_BUMP_DATE")
 
     path = Path(args.file)
     if not path.exists():
@@ -627,7 +635,7 @@ def main() -> Exit:
         versions_list = ", ".join(sorted({l.version for l in plan.uncertain}))
         annotate("warning", f"{len(plan.uncertain)} link(s) inconclusive, badge kept: {versions_list}")
 
-    new_text = apply_plan(text, plan, always_bump)
+    new_text = apply_plan(text, plan)
     changed = new_text != text
 
     print(f"\nWorking: {plan.working} | Denied: {plan.denied} | "
