@@ -1,0 +1,572 @@
+{
+ "versions": [
+  {
+   "version": "H.10",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.10/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.10/vendor_boot.zip"
+  },
+  {
+   "version": "H.08",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.08/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.08/vendor_boot.zip"
+  },
+  {
+   "version": "H.07",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.07/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.07/vendor_boot.zip"
+  },
+  {
+   "version": "H.06",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.06/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.06/vendor_boot.zip"
+  },
+  {
+   "version": "H.05",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.05/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.05/vendor_boot.zip"
+  },
+  {
+   "version": "H.01",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.01/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.01/vendor_boot.zip"
+  },
+  {
+   "version": "H.01",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.01%20(incl.%20EEA)/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.01%20(incl.%20EEA)/vendor_boot.zip",
+   "note": "incl. EEA"
+  },
+  {
+   "version": "F.99",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.99/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.99/vendor_boot.zip"
+  },
+  {
+   "version": "F.98",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.98/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.98/vendor_boot.zip"
+  },
+  {
+   "version": "F.97",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.97/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.97/vendor_boot.zip"
+  },
+  {
+   "version": "F.96",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.96/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.96/vendor_boot.zip"
+  },
+  {
+   "version": "F.94",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.94/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.94/vendor_boot.zip"
+  },
+  {
+   "version": "F.93",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.93/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.93/vendor_boot.zip"
+  },
+  {
+   "version": "F.91",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.91/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/F.91/vendor_boot.zip"
+  },
+  {
+   "version": "H.11",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.11/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.11/vendor_boot.zip"
+  },
+  {
+   "version": "H.10",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.10/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.10/vendor_boot.zip"
+  },
+  {
+   "version": "H.08",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.08/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.08/vendor_boot.zip"
+  },
+  {
+   "version": "H.07",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.07/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.07/vendor_boot.zip"
+  },
+  {
+   "version": "H.06",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.06/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.06/vendor_boot.zip"
+  },
+  {
+   "version": "H.05",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.05/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.05/vendor_boot.zip"
+  },
+  {
+   "version": "H.01",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.01/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/H.01/vendor_boot.zip"
+  },
+  {
+   "version": "F.99",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.99/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.99/vendor_boot.zip"
+  },
+  {
+   "version": "F.98",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.98/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.98/vendor_boot.zip"
+  },
+  {
+   "version": "F.97",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.97/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.97/vendor_boot.zip"
+  },
+  {
+   "version": "F.96",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.96/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.96/vendor_boot.zip"
+  },
+  {
+   "version": "F.94",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.94/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.94/vendor_boot.zip"
+  },
+  {
+   "version": "F.93",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.93/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.93/vendor_boot.zip"
+  },
+  {
+   "version": "F.91",
+   "region": "GDPR",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.91/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/GDPR/F.91/vendor_boot.zip"
+  },
+  {
+   "version": "C.96",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.96/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.96/vendor_boot.zip"
+  },
+  {
+   "version": "C.93",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.93/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.93/vendor_boot.zip"
+  },
+  {
+   "version": "C.84",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.84/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.84/vendor_boot.zip"
+  },
+  {
+   "version": "C.80",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.80/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.80/vendor_boot.zip"
+  },
+  {
+   "version": "C.78",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.78/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.78/vendor_boot.zip"
+  },
+  {
+   "version": "C.75",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.75/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.75/vendor_boot.zip"
+  },
+  {
+   "version": "C.74",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.74/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.74/vendor_boot.zip"
+  },
+  {
+   "version": "C.73",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.73/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.73/vendor_boot.zip"
+  },
+  {
+   "version": "C.72",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.72/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.72/vendor_boot.zip"
+  },
+  {
+   "version": "C.67",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.67/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.67/vendor_boot.zip"
+  },
+  {
+   "version": "C.65",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.65/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.65/vendor_boot.zip"
+  },
+  {
+   "version": "C.62",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.62/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.62/vendor_boot.zip"
+  },
+  {
+   "version": "C.13",
+   "region": "Export",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.13/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/Export/C.13/vendor_boot.zip"
+  },
+  {
+   "version": "C.96",
+   "region": "GDPR",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.96/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.96/vendor_boot.zip"
+  },
+  {
+   "version": "C.93",
+   "region": "GDPR",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.93/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.93/vendor_boot.zip"
+  },
+  {
+   "version": "C.84",
+   "region": "GDPR",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.84/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.84/vendor_boot.zip"
+  },
+  {
+   "version": "C.80",
+   "region": "GDPR",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.80/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.80/vendor_boot.zip"
+  },
+  {
+   "version": "C.78",
+   "region": "GDPR",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.78/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.78/vendor_boot.zip"
+  },
+  {
+   "version": "C.74",
+   "region": "GDPR",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.74/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.74/vendor_boot.zip"
+  },
+  {
+   "version": "C.73",
+   "region": "GDPR",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.73/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.73/vendor_boot.zip"
+  },
+  {
+   "version": "C.67",
+   "region": "GDPR",
+   "android": "14",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.67/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-14/GDPR/C.67/vendor_boot.zip"
+  },
+  {
+   "version": "A.89",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.89/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.89/vendor_boot.zip"
+  },
+  {
+   "version": "A.85",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.85/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.85/vendor_boot.zip"
+  },
+  {
+   "version": "A.83",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.83/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.83/vendor_boot.zip"
+  },
+  {
+   "version": "A.78",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.78/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.78/vendor_boot.zip"
+  },
+  {
+   "version": "A.77",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.77/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.77/vendor_boot.zip"
+  },
+  {
+   "version": "A.72",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.72/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.72/vendor_boot.zip"
+  },
+  {
+   "version": "A.68",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.68/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.68/vendor_boot.zip"
+  },
+  {
+   "version": "A.67",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.67/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.67/vendor_boot.zip"
+  },
+  {
+   "version": "A.65",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.65/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.65/vendor_boot.zip"
+  },
+  {
+   "version": "A.61",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.61/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.61/vendor_boot.zip"
+  },
+  {
+   "version": "A.55",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.55/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.55/vendor_boot.zip"
+  },
+  {
+   "version": "A.53",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.53/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.53/vendor_boot.zip"
+  },
+  {
+   "version": "A.51",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.51/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.51/vendor_boot.zip"
+  },
+  {
+   "version": "A.49",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.49/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.49/vendor_boot.zip"
+  },
+  {
+   "version": "A.45",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.45/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.45/vendor_boot.zip"
+  },
+  {
+   "version": "A.39",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.39/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.39/vendor_boot.zip"
+  },
+  {
+   "version": "A.33",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.33/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.33/vendor_boot.zip"
+  },
+  {
+   "version": "A.27",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.27/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.27/vendor_boot.zip"
+  },
+  {
+   "version": "A.23",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.23/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.23/vendor_boot.zip"
+  },
+  {
+   "version": "A.17",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.17/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.17/vendor_boot.zip"
+  },
+  {
+   "version": "A.15",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.15/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.15/vendor_boot.zip"
+  },
+  {
+   "version": "A.13",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.13/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.13/vendor_boot.zip"
+  },
+  {
+   "version": "A.11",
+   "region": "Export",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.11/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/Export/A.11/vendor_boot.zip"
+  },
+  {
+   "version": "A.84",
+   "region": "GDPR",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.84/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.84/vendor_boot.zip"
+  },
+  {
+   "version": "A.73",
+   "region": "GDPR",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.73/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.73/vendor_boot.zip"
+  },
+  {
+   "version": "A.66",
+   "region": "GDPR",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.66/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.66/vendor_boot.zip"
+  },
+  {
+   "version": "A.54",
+   "region": "GDPR",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.54/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.54/vendor_boot.zip"
+  },
+  {
+   "version": "A.52",
+   "region": "GDPR",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.52/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.52/vendor_boot.zip"
+  },
+  {
+   "version": "A.50",
+   "region": "GDPR",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.50/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.50/vendor_boot.zip"
+  },
+  {
+   "version": "A.20",
+   "region": "GDPR",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.20/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.20/vendor_boot.zip"
+  },
+  {
+   "version": "A.18",
+   "region": "GDPR",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.18/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.18/vendor_boot.zip"
+  },
+  {
+   "version": "A.12",
+   "region": "GDPR",
+   "android": "13",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.12/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-13/GDPR/A.12/vendor_boot.zip"
+  }
+ ]
+}

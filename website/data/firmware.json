@@ -1,0 +1,324 @@
+{
+ "firmware": [
+  {
+   "version": "H.01",
+   "region": "Export",
+   "android": "15",
+   "release": "15 Mar 2026",
+   "patch": "01 Mar 2026",
+   "size": "7 GB",
+   "note": "incl. EEA",
+   "url": "https://rms01.realme.net/sw/RMX3834export_15_H.01_2026031212172400.zip"
+  },
+  {
+   "version": "C.78",
+   "region": "Export",
+   "android": "14",
+   "release": "26 May 2025",
+   "patch": "01 Jun 2025",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_14_C.78_20250526230617.zip"
+  },
+  {
+   "version": "C.73",
+   "region": "Export",
+   "android": "14",
+   "release": "17 Feb 2025",
+   "patch": "01 Feb 2025",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_14_C.73_20250217091945.zip"
+  },
+  {
+   "version": "C.65",
+   "region": "Export",
+   "android": "14",
+   "release": "13 Nov 2024",
+   "patch": "05 Nov 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_14_C.65_20241113145436.zip"
+  },
+  {
+   "version": "C.13",
+   "region": "Export",
+   "android": "14",
+   "release": "05 Aug 2024",
+   "patch": "05 Jul 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_14_C.13_20240805172952.zip"
+  },
+  {
+   "version": "C.78",
+   "region": "GDPR",
+   "android": "14",
+   "release": "26 May 2025",
+   "patch": "01 Jun 2025",
+   "size": "10 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834GDPR_14_C.78_20250526230754.zip"
+  },
+  {
+   "version": "C.73",
+   "region": "GDPR",
+   "android": "14",
+   "release": "17 Feb 2025",
+   "patch": "01 Feb 2025",
+   "size": "10 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834GDPR_14_C.73_20250217091923.zip"
+  },
+  {
+   "version": "A.85",
+   "region": "Export",
+   "android": "13",
+   "release": "03 Jan 2025",
+   "patch": "05 Nov 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.85_2025010313003900.zip"
+  },
+  {
+   "version": "A.77",
+   "region": "Export",
+   "android": "13",
+   "release": "28 Nov 2024",
+   "patch": "05 Nov 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.77_2024112816521700.zip"
+  },
+  {
+   "version": "A.67",
+   "region": "Export",
+   "android": "13",
+   "release": "10 Oct 2024",
+   "patch": "05 Sep 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.67_2024101017175000.zip"
+  },
+  {
+   "version": "A.65",
+   "region": "Export",
+   "android": "13",
+   "release": "11 Sep 2024",
+   "patch": "05 Sep 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.65_2024091120135500.zip"
+  },
+  {
+   "version": "A.61",
+   "region": "Export",
+   "android": "13",
+   "release": "22 Jul 2024",
+   "patch": "05 Jul 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.61_2024072218200500.zip"
+  },
+  {
+   "version": "A.55",
+   "region": "Export",
+   "android": "13",
+   "release": "12 Jul 2024",
+   "patch": "05 Jul 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.55_2024071222025900.zip"
+  },
+  {
+   "version": "A.53",
+   "region": "Export",
+   "android": "13",
+   "release": "06 Jul 2024",
+   "patch": "05 Jul 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.53_2024070622493800.zip"
+  },
+  {
+   "version": "A.51",
+   "region": "Export",
+   "android": "13",
+   "release": "14 Jun 2024",
+   "patch": "05 May 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.51_2024061409291900.zip"
+  },
+  {
+   "version": "A.49",
+   "region": "Export",
+   "android": "13",
+   "release": "06 Jun 2024",
+   "patch": "05 May 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.49_2024060611131000.zip"
+  },
+  {
+   "version": "A.45",
+   "region": "Export",
+   "android": "13",
+   "release": "27 May 2024",
+   "patch": "05 May 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.45_2024052717290200.zip"
+  },
+  {
+   "version": "A.39",
+   "region": "Export",
+   "android": "13",
+   "release": "07 May 2024",
+   "patch": "05 May 2024",
+   "size": "24 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.39_2024050720062100.zip"
+  },
+  {
+   "version": "A.33",
+   "region": "Export",
+   "android": "13",
+   "release": "25 Apr 2024",
+   "patch": "05 May 2024",
+   "size": "20 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.33_2024042523185000.zip"
+  },
+  {
+   "version": "A.27",
+   "region": "Export",
+   "android": "13",
+   "release": "02 Apr 2024",
+   "patch": "05 Mar 2024",
+   "size": "20 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.27_2024040212173700.zip"
+  },
+  {
+   "version": "A.23",
+   "region": "Export",
+   "android": "13",
+   "release": "16 Mar 2024",
+   "patch": "05 Mar 2024",
+   "size": "20 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.23_2024031616273300.zip"
+  },
+  {
+   "version": "A.17",
+   "region": "Export",
+   "android": "13",
+   "release": "07 Feb 2024",
+   "patch": "05 Jan 2024",
+   "size": "20 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.17_2024020714120000.zip"
+  },
+  {
+   "version": "A.15",
+   "region": "Export",
+   "android": "13",
+   "release": "30 Jan 2024",
+   "patch": "05 Jan 2024",
+   "size": "20 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.15_2024013015095800.zip"
+  },
+  {
+   "version": "A.13",
+   "region": "Export",
+   "android": "13",
+   "release": "24 Jan 2024",
+   "patch": "05 Jan 2024",
+   "size": "20 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.13_2024012417383500.zip"
+  },
+  {
+   "version": "A.11",
+   "region": "Export",
+   "android": "13",
+   "release": "12 Jan 2024",
+   "patch": "05 Jan 2024",
+   "size": "20 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834export_13_A.11_2024011216504800.zip"
+  },
+  {
+   "version": "A.66",
+   "region": "GDPR",
+   "android": "13",
+   "release": "11 Sep 2024",
+   "patch": "05 Sep 2024",
+   "size": "10 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834GDPR_13_A.66_2024091120141300.zip"
+  },
+  {
+   "version": "A.54",
+   "region": "GDPR",
+   "android": "13",
+   "release": "11 Jul 2024",
+   "patch": "05 Jul 2024",
+   "size": "10 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834GDPR_13_A.54_2024071118340700.zip"
+  },
+  {
+   "version": "A.52",
+   "region": "GDPR",
+   "android": "13",
+   "release": "02 Jul 2024",
+   "patch": "05 Jul 2024",
+   "size": "10 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834GDPR_13_A.52_2024070215251300.zip"
+  },
+  {
+   "version": "A.50",
+   "region": "GDPR",
+   "android": "13",
+   "release": "07 Jun 2024",
+   "patch": "05 May 2024",
+   "size": "10 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834GDPR_13_A.50_2024060711081800.zip"
+  },
+  {
+   "version": "A.20",
+   "region": "GDPR",
+   "android": "13",
+   "release": "08 May 2024",
+   "patch": "05 May 2024",
+   "size": "10 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834GDPR_13_A.20_2024050816452600.zip"
+  },
+  {
+   "version": "A.18",
+   "region": "GDPR",
+   "android": "13",
+   "release": "02 Apr 2024",
+   "patch": "05 Mar 2024",
+   "size": "9 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834GDPR_13_A.18_2024040212210100.zip"
+  },
+  {
+   "version": "A.12",
+   "region": "GDPR",
+   "android": "13",
+   "release": "12 Jan 2024",
+   "patch": "05 Jan 2024",
+   "size": "10 GB",
+   "note": "",
+   "url": "https://rms01.realme.net/sw/RMX3834GDPR_13_A.12_2024011216510600.zip"
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+  "packages": [
+    {
+      "version": "H.10",
+      "region": "Export",
+      "android": "15",
+      "release": "13 Nov 2026",
+      "patch": "01 Nov 2026",
+      "size": "5 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-a5233d7f0b6b1dbd79551f96692b7a94/ota/26/11/16/775b79ad-fcf6-4638-b1af-275726f991a5.zip"
+    },
+    {
+      "version": "H.08",
+      "region": "Export",
+      "android": "15",
+      "release": "14 Sep 2026",
+      "patch": "01 Sep 2026",
+      "size": "5 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-33faf5f56a1e5f2d49ce61244a013a87/ota/26/09/15/55d72212-2b63-47b6-b8d5-95abac5a1e6b.zip"
+    },
+    {
+      "version": "H.07",
+      "region": "Export",
+      "android": "15",
+      "release": "17 Jul 2026",
+      "patch": "01 Jul 2026",
+      "size": "5 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-a50d366c0cefd3a3871b1ec76dabe393/ota/26/07/20/44e7ed9c-7840-4453-bd33-5be4630f0b25.zip"
+    },
+    {
+      "version": "H.06",
+      "region": "Export",
+      "android": "15",
+      "release": "09 Jul 2026",
+      "patch": "01 Jul 2026",
+      "size": "5 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-4dc64e011077ad47320ec39c57129035/ota/26/07/10/ed392e17-fcf1-4905-9651-4ce0227a455f.zip"
+    },
+    {
+      "version": "H.05",
+      "region": "Export",
+      "android": "15",
+      "release": "04 May 2026",
+      "patch": "01 May 2026",
+      "size": "5 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-843b71957f6b4675e5b6d1f19409adf4/ota/26/05/06/932e558c-585f-410e-80a5-3c48895e738b.zip"
+    },
+    {
+      "version": "H.11",
+      "region": "GDPR",
+      "android": "15",
+      "release": "27 Nov 2026",
+      "patch": "01 Dec 2026",
+      "size": "4 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-77f28e44bbc6b91c38483994af2e1b2a/ota/26/11/30/07811890-4415-4a9b-a784-8a217c3094f1.zip"
+    },
+    {
+      "version": "H.10",
+      "region": "GDPR",
+      "android": "15",
+      "release": "13 Nov 2026",
+      "patch": "01 Nov 2026",
+      "size": "4 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-b7188f2cc41b7c92bb45977ef34b1770/ota/26/11/16/fb175360-4d30-475a-b480-5c7f742d898a.zip"
+    },
+    {
+      "version": "H.08",
+      "region": "GDPR",
+      "android": "15",
+      "release": "14 Sep 2026",
+      "patch": "01 Sep 2026",
+      "size": "4 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-7268054513341b0c3d7c8f7207a6ad5c/ota/26/09/15/ee210222-2ccb-4af4-b07c-c2a47d9073c8.zip"
+    },
+    {
+      "version": "H.07",
+      "region": "GDPR",
+      "android": "15",
+      "release": "17 Jul 2026",
+      "patch": "01 Jul 2026",
+      "size": "4 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-a17f39af9c52da4483dadbcc22e1e073/ota/26/07/20/52da6e64-10a2-4f64-a6e3-a824943aac29.zip"
+    },
+    {
+      "version": "H.06",
+      "region": "GDPR",
+      "android": "15",
+      "release": "09 Jul 2026",
+      "patch": "01 Jul 2026",
+      "size": "4 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-a17f39af9c52da4483dadbcc22e1e073/ota/26/07/10/4b10a5a5-ef38-43aa-beba-42d961e50a51.zip"
+    },
+    {
+      "version": "H.05",
+      "region": "GDPR",
+      "android": "15",
+      "release": "04 May 2026",
+      "patch": "01 May 2026",
+      "size": "4 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-502cd86468e07f9fa3d91d0b836e28e0/ota/26/05/06/471ce72c-98f2-4c25-a303-5ff76e9e0faa.zip"
+    },
+    {
+      "version": "C.96",
+      "region": "Export",
+      "android": "14",
+      "release": "18 Nov 2025",
+      "patch": "01 Nov 2025",
+      "size": "5 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-2d8a95d2e94571165885347b26997c79/ota/26/05/26/0a965d0f-3f3e-42ce-b78f-3aabd0a5dc34.zip"
+    },
+    {
+      "version": "C.67",
+      "region": "Export",
+      "android": "14",
+      "release": "25 Dec 2024",
+      "patch": "05 Dec 2024",
+      "size": "4 GB",
+      "url": "https://drive.google.com/file/d/1o4fni350Odot_Vj7Lp_Ixia1Phd2Pc4K/view?usp=drivesdk"
+    },
+    {
+      "version": "C.65",
+      "region": "Export",
+      "android": "14",
+      "release": "14 Nov 2024",
+      "patch": "05 Nov 2024",
+      "size": "4 GB",
+      "url": "https://drive.google.com/file/d/1TzfRHynum83S8qzo-SKYHnSTSKVuOJxE/view?usp=drivesdk"
+    },
+    {
+      "version": "C.96",
+      "region": "GDPR",
+      "android": "14",
+      "release": "18 Nov 2025",
+      "patch": "01 Nov 2025",
+      "size": "4 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-0cd0e7e70055646432eeea0da6ec29f2/ota/26/05/26/d073ad7a-f094-4ce7-a703-01b09e5acc99.zip"
+    },
+    {
+      "version": "C.84",
+      "region": "GDPR",
+      "android": "14",
+      "release": "01 Aug 2025",
+      "patch": "01 Aug 2025",
+      "size": "3 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-04f8912905074d4d2c819d860752c737/ota/26/05/26/ed383d19-fb01-4607-ba41-dc0130ff2acb.zip"
+    },
+    {
+      "version": "A.89",
+      "region": "Export",
+      "android": "13",
+      "release": "31 Mar 2025",
+      "patch": "01 Feb 2025",
+      "size": "4 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-45f01e2adcf3456bfedcf9b52e4d4f1b/ota/26/05/26/7f00b0eb-8dfd-45b3-ba74-40b466a939fa.zip"
+    },
+    {
+      "version": "A.78",
+      "region": "Export",
+      "android": "13",
+      "release": "26 May 2025",
+      "patch": "01 Jun 2025",
+      "size": "4 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-6fbc559f2e8a43c5971a49334dded514/ota/26/05/26/370b0b95-ee21-4d15-86fc-71e928f04965.zip"
+    },
+    {
+      "version": "A.84",
+      "region": "GDPR",
+      "android": "13",
+      "release": "03 Jan 2025",
+      "patch": "05 Nov 2024",
+      "size": "3 GB",
+      "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-70b42301f5c4ef58697117741c549ed3/ota/26/05/26/b37c436d-f2af-49ed-becf-fcd876c2194a.zip"
+    }
+  ]
+}

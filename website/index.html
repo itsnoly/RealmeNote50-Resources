@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121214" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f6f7" />
+  <title>Realme Note 50 (RMX3834) — Wiki Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="assets/logo.svg" width="48" height="48" alt="" aria-hidden="true" />
+      <div>
+        <div class="brand-title">RN50 Hub</div>
+        <div class="brand-sub">Realme Note 50 · RMX3834 / EEA</div>
+      </div>
+    </div>
+
+    <div class="search-wrapper" id="searchWrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" class="search-input" role="combobox" aria-label="Search versions" aria-autocomplete="list" aria-expanded="false" aria-controls="searchList" placeholder="Version, Android or region" autocomplete="off" />
+      <span class="search-kbd" id="searchKbd" aria-hidden="true">/</span>
+      <button class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+      <div class="search-panel" id="searchPanel" hidden>
+        <div class="search-meta" id="searchMeta" aria-live="polite"></div>
+        <ul class="search-list" id="searchList" role="listbox" aria-label="Matching versions"></ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <main class="main">
+      <div class="content-shell">
+        <div class="sticky-bar">
+        <nav class="tabs" id="navList" aria-label="Wiki pages"></nav>
+        <div class="filters">
+          <div class="filter-group">
+            <span class="filter-label">Android</span>
+            <div class="seg" id="androidSeg" role="group" aria-label="Filter by Android version">
+              <button class="on" data-android="all">All</button>
+              <button data-android="15">15</button>
+              <button data-android="14">14</button>
+              <button data-android="13">13</button>
+            </div>
+          </div>
+          <div class="seg" id="regionSeg" role="group" aria-label="Filter by region">
+            <button data-region="Export">Export</button>
+            <button data-region="GDPR">GDPR</button>
+            <button class="help" id="helpBtn" aria-label="What Export and GDPR mean" aria-expanded="false" aria-controls="filterHelp">?</button>
+            <div class="help-pop" id="filterHelp" role="tooltip" hidden>
+              <p><strong>Export</strong>: global variant (RMX3834).</p>
+              <p><strong>GDPR</strong>: European variant (RMX3834EEA).</p>
+            </div>
+          </div>
+        </div>
+
+        </div>
+
+        <article class="wiki-card" id="wikiCard">
+          <div class="results-bar" id="resultsBar" hidden>
+            <span class="results-count" id="resultsCount" aria-live="polite"></span>
+            <div class="jump" id="jumpNav" hidden></div>
+            <div class="results-actions">
+              <button type="button" class="link-btn" id="clearFilters" hidden>Clear filters</button>
+            </div>
+          </div>
+          <div class="wiki-body" id="wikiBody"></div>
+        </article>
+      </div>
+    </main>
+  </div>
+  <button type="button" class="back-top" id="backTop" hidden>Back to top</button>
+</body>
+</html>

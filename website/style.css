@@ -1,0 +1,371 @@
+/* RN50 Hub styles. Dark theme by default; light theme when the system asks for it. */
+
+/* Tokens: colours, sizes and fonts. Change values here, not in the rules below. */
+:root {
+  color-scheme: dark;
+  /* Dark surfaces: each layer is a step lighter, so depth stays visible. */
+  --bg-base: #121214;
+  --bg-top: #121214;
+  --bg-control: #1a1a1d;
+  --bg-surface: #17171a;
+  --bg-elevated: #1f1f23;
+  --bg-hover: #2c2c33;
+  --seg-on-bg: #36363e;
+  --border: #2f2f36;
+  --scrollbar: #3a3a41;
+  /* Floating panels: search results, ? help, Back to top */
+  --panel-bg: #2a2a31;
+  --panel-border: #4b4b55;
+  --item-active: #3a3a43;
+  --shadow: rgba(0, 0, 0, 0.6);
+  /* Text colours keep at least 4.5:1 contrast on every surface (WCAG AA). */
+  --text-main: #ececf0;
+  --text-secondary: #b4b4bd;
+  --text-muted: #8c8c96;
+  --on-accent: #09090b;
+  /* Accent and region colours */
+  --yellow: #ffc916;
+  --yellow-dim: #c99a00;
+  --yellow-soft: rgba(255, 201, 22, 0.12);
+  --yellow-line: rgba(255, 201, 22, 0.35);
+  --yellow-ring: rgba(255, 201, 22, 0.55);
+  --c-export: #ffc916;
+  --c-export-soft: rgba(255, 201, 22, 0.09);
+  --c-export-line: rgba(255, 201, 22, 0.5);
+  --c-gdpr: #7fa8ff;
+  --c-gdpr-soft: rgba(127, 168, 255, 0.09);
+  --c-gdpr-line: rgba(127, 168, 255, 0.5);
+  --error-text: #fca5a5;
+  --error-bg: rgba(127, 29, 29, 0.18);
+  --error-line: rgba(239, 68, 68, 0.45);
+  /* Shape: corner radii */
+  --radius: 6px;
+  --radius-sm: 4px;
+  --r-panel: 6px;
+  --r-control: 3px;
+  --r-chip: 2px;
+  --topbar-h: 68px;
+  --font-sans: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Light theme, used when the system is set to light */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg-base: #f6f6f7;
+    --bg-top: #ffffff;
+    --bg-control: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f1f1f3;
+    --bg-hover: #e6e6ea;
+    --seg-on-bg: #e4e4e8;
+    --border: #dcdce0;
+    --scrollbar: #cfcfd5;
+    --panel-bg: #ffffff;
+    --panel-border: #b9b9c3;
+    --item-active: #e6e6ea;
+    --shadow: rgba(0, 0, 0, 0.14);
+    --on-accent: #ffffff;
+    --text-main: #18181b;
+    --text-secondary: #46464f;
+    --text-muted: #6b6b75;
+    --yellow: #a16207;
+    --yellow-dim: #854d0e;
+    --yellow-soft: rgba(161, 98, 7, 0.10);
+    --yellow-line: rgba(161, 98, 7, 0.40);
+    --yellow-ring: rgba(161, 98, 7, 0.45);
+    --c-export: #a16207;
+    --c-export-soft: rgba(161, 98, 7, 0.10);
+    --c-export-line: rgba(161, 98, 7, 0.50);
+    --c-gdpr: #2563eb;
+    --c-gdpr-soft: rgba(37, 99, 235, 0.09);
+    --c-gdpr-line: rgba(37, 99, 235, 0.50);
+    --error-text: #b91c1c;
+    --error-bg: rgba(254, 226, 226, 0.7);
+    --error-line: rgba(220, 38, 38, 0.40);
+  }
+}
+
+/* Base elements */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans); }
+
+/* Only the version list scrolls, never the page itself */
+body {
+  height: 100vh; height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-base);
+  display: flex; flex-direction: column;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--yellow-dim); }
+
+/* Keyboard focus is always visible */
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+/* Top bar: brand and search */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
+  background: var(--bg-top);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; z-index: 100; gap: 14px;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand-mark { flex: none; display: block; width: 48px; height: 48px; }
+.brand-title { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; color: var(--text-main); white-space: nowrap; }
+.brand-sub {
+  font-size: 0.7rem; letter-spacing: 0.02em; margin-top: 2px;
+  color: var(--text-muted); font-family: var(--font-mono);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.search-wrapper { position: relative; flex: 1; max-width: 480px; }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 17px; height: 17px; pointer-events: none; }
+.search-input {
+  width: 100%; background: var(--bg-surface); border: 1px solid var(--border);
+  color: var(--text-main); font-family: var(--font-sans); font-size: 0.9rem;
+  padding: 10px 36px 10px 40px;
+  border-radius: 6px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* Focus: a quiet change (lighter field, grey border), no outline or glow */
+.search-input:focus, .search-input:focus-visible { outline: none; background: var(--bg-elevated); border-color: var(--text-secondary); }
+.search-kbd {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  color: var(--text-muted); font-family: var(--font-mono); font-size: 0.7rem;
+  padding: 2px 7px; border-radius: 4px; pointer-events: none;
+}
+.search-clear {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: var(--bg-hover); border: none; color: var(--text-secondary);
+  width: 24px; height: 24px; border-radius: 4px; cursor: pointer;
+  display: none; align-items: center; justify-content: center;
+}
+.search-clear:hover { background: var(--yellow); color: var(--on-accent); }
+
+/* Search results panel: fixed under the top bar, same width on phone and PC */
+.search-panel {
+  position: fixed; top: calc(var(--topbar-h) + 6px); left: 50%; transform: translateX(-50%);
+  width: min(480px, calc(100vw - 24px)); z-index: 200; contain: content;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: var(--r-panel);
+  box-shadow: 0 16px 40px var(--shadow); overflow: hidden;
+}
+.search-meta { padding: 10px 14px 6px; font-size: 0.72rem; color: var(--text-muted); }
+.search-list { list-style: none; margin: 0; padding: 0 6px 8px; max-height: min(60vh, 420px); overflow-y: auto; }
+.search-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 8px; border-radius: var(--r-control); cursor: pointer;
+  font-size: 0.85rem; color: var(--text-secondary);
+}
+.search-item:hover, .search-item.active { background: var(--item-active); }
+.si-ver { font-family: var(--font-mono); font-weight: 500; color: var(--text-main); min-width: 52px; }
+.si-android { font-size: 0.75rem; color: var(--text-muted); }
+.si-page { margin-left: auto; font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; }
+
+/* Layout: fixed top bar, list below it */
+.layout { display: flex; margin-top: var(--topbar-h); height: calc(100vh - var(--topbar-h)); height: calc(100dvh - var(--topbar-h)); }
+.main { margin-left: 0; flex: 1; min-height: 0; padding: 0 36px 20px; max-width: 100%; display: flex; flex-direction: column; align-items: center; }
+.content-shell { width: 100%; max-width: 980px; height: 100%; min-height: 0; display: flex; flex-direction: column; }
+
+/* Tabs and filters stay in place; only the version card below them scrolls */
+.sticky-bar { flex: none; position: sticky; top: var(--topbar-h); z-index: 40; background: var(--bg-base); }
+
+.wiki-card {
+  background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; overflow-x: auto; overflow-y: auto; flex: 1; min-height: 0;
+}
+
+@media (max-width: 960px) {
+  .main { padding: 0 16px 12px; }
+}
+
+/* Wiki pages as tabs */
+.tabs {
+  display: flex; gap: 4px; overflow-x: auto; white-space: nowrap;
+  padding: 14px 0 8px; margin-bottom: 0; border-bottom: 1px solid var(--border);
+}
+.tabs .nav-item {
+  flex: none; display: inline-flex; align-items: center; text-decoration: none;
+  background: none; border: 0; color: var(--text-muted); font: inherit;
+  font-size: 0.95rem; font-weight: 600; padding: 8px 14px; border-radius: 6px; cursor: pointer;
+}
+.tabs .nav-item:hover { color: var(--text-main); background: var(--bg-hover); }
+.tabs .nav-item.active { color: var(--yellow); background: var(--yellow-soft); }
+@media (max-width: 600px) {
+  .tabs { flex-wrap: wrap; overflow: visible; white-space: normal; gap: 2px; padding: 10px 0 6px; }
+  .tabs .nav-item { padding: 8px 10px; font-size: 0.88rem; }
+}
+
+/* Filters: Android version and region */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 0; padding: 8px 0 10px; }
+.filter-group { display: inline-flex; align-items: center; gap: 8px; }
+.filter-label { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+.seg {
+  position: relative; display: inline-flex; align-items: center; gap: 2px; padding: 4px;
+  background: var(--bg-control); border: 1px solid var(--border); border-radius: var(--r-panel);
+}
+.seg button {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 34px;
+  padding: 0 10px; border: 0; border-radius: calc(var(--r-panel) - 4px); background: none;
+  color: var(--text-secondary); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+}
+.seg button:hover { color: var(--text-main); }
+.seg button.on, .seg button[data-region].on {
+  background: var(--seg-on-bg); color: var(--text-main); box-shadow: inset 0 0 0 1px var(--text-main);
+}
+.seg button.on:hover { color: var(--text-main); }
+.seg .help { min-width: 34px; border-radius: var(--radius-sm); border: 1px solid var(--border); color: var(--text-muted); }
+
+/* Region buttons show their colour as a dot */
+.seg button[data-region] { display: inline-flex; align-items: center; gap: 6px; }
+.seg button[data-region]::before { content: ''; width: 7px; height: 7px; border-radius: 4px; background: var(--c); }
+.seg button[data-region="Export"] { --c: var(--c-export); }
+.seg button[data-region="GDPR"] { --c: var(--c-gdpr); }
+
+/* Help popover, opens beside the ? button */
+.help-pop {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 50; width: 230px;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 6px; padding: 10px 12px;
+  box-shadow: 0 10px 30px var(--shadow); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;
+}
+.help-pop p + p { margin-top: 6px; }
+.help-pop strong { color: var(--text-main); }
+.help-pop p:first-child strong { color: var(--c-export); }
+.help-pop p + p strong { color: var(--c-gdpr); }
+
+@media (max-width: 600px) {
+  .filters { flex-wrap: nowrap; gap: 6px; padding: 6px 0 8px; }
+  .seg { padding: 3px; }
+  .seg button { min-width: 0; height: 30px; padding: 0 7px; font-size: 0.8rem; }
+  .seg button[data-region] { gap: 4px; }
+  .seg .help { min-width: 28px; }
+}
+
+/* Results bar: count, Jump to Android, Clear filters */
+.results-bar {
+  position: sticky; top: -16px; z-index: 5;   /* -16px covers the card's top padding, so no list content shows above the bar */
+  margin: -16px -16px 4px; padding: 10px 16px;
+  background: var(--bg-surface); border-bottom: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  font-size: 0.8rem; color: var(--text-secondary);
+}
+.results-count { font-variant-numeric: tabular-nums; }
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.jump-label { color: var(--text-muted); margin-right: 4px; }
+.results-actions { margin-left: auto; display: flex; gap: 6px; }
+.jump-btn, .link-btn {
+  background: none; border: 1px solid var(--border); color: var(--text-secondary);
+  font: inherit; font-size: 0.78rem; font-weight: 600; padding: 3px 9px;
+  border-radius: var(--r-control); cursor: pointer;
+}
+.jump-btn:hover, .link-btn:hover { color: var(--text-main); background: var(--bg-hover); }
+
+/* Back to top floats over the list, with or without the sticky results bar */
+.back-top {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  background: var(--panel-bg); border: 1px solid var(--panel-border); color: var(--text-main);
+  font: inherit; font-size: 0.8rem; font-weight: 600; padding: 8px 14px;
+  border-radius: var(--r-control); box-shadow: 0 8px 24px var(--shadow); cursor: pointer;
+}
+.back-top:hover { background: var(--item-active); }
+
+/* Phone: the results bar scrolls with the list */
+@media (max-width: 600px) {
+  .results-bar { position: static; margin: -16px -16px 8px; padding: 8px 12px; gap: 6px 10px; }
+  .jump { order: 3; flex-basis: 100%; }
+  .link-btn, .jump-btn { font-size: 0.74rem; padding: 3px 7px; }
+}
+
+/* Version cards: Boot & Recovery, Firmware, OTA Packages */
+/* Loading: one large indeterminate bar, shown while a page's data loads */
+.loading { margin: 32px 0; height: 12px; border-radius: 999px; background: var(--bg-elevated); overflow: hidden; }
+.loading-bar { height: 100%; width: 40%; border-radius: inherit; background: var(--yellow); animation: loading-slide 1.2s ease-in-out infinite; }
+/* Translating to 250% carries the bar past the right edge, so it looks like it loops */
+@keyframes loading-slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .loading-bar { animation-duration: 3s; } }
+
+.error-box { border: 1px solid var(--error-line); background: var(--error-bg); color: var(--error-text); padding: 16px 18px; border-radius: var(--radius-sm); font-size: 0.9rem; line-height: 1.6; }
+.error-box p { margin: 0; color: inherit; }
+.error-box p + p { margin-top: 6px; }
+.retry-btn {
+  margin-top: 12px; padding: 7px 14px; border-radius: var(--r-control); cursor: pointer;
+  background: var(--bg-hover); border: 1px solid var(--error-line); color: var(--text-main);
+  font: inherit; font-size: 0.85rem; font-weight: 600;
+}
+.retry-btn:hover { border-color: var(--text-main); }
+
+.empty { color: var(--text-muted); padding: 20px 0; }
+
+.wiki-body { color: var(--text-main); font-size: 0.95rem; line-height: 1.7; }
+.wiki-body p { color: var(--text-secondary); }
+.wiki-body a { color: var(--yellow); text-decoration: none; border-bottom: 1px solid var(--yellow-line); }
+.wiki-body h2 { margin: 1.5em 0 0.6em; scroll-margin-top: calc(var(--topbar-h) + 20px); border-bottom: 1px solid var(--border); padding-bottom: 0.35em; }
+.wiki-body > section:first-child, .wiki-body > section:first-child h2 { margin-top: 0; }
+
+.ver-group { margin: 22px 0 8px; }
+.ver-group h2 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; border: 0; padding: 0; margin: 0 0 10px; color: var(--text-main); }
+.ver-group .count { font-size: 0.7rem; font-family: var(--font-mono); background: var(--bg-hover); color: var(--text-secondary); padding: 1px 7px; border-radius: 6px; }
+.ver-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+.ver-card {
+  background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--r-panel);
+  padding: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.ver-card.hit { animation: hit 1.6s ease; }
+@keyframes hit {
+  0% { box-shadow: 0 0 0 3px var(--yellow-ring); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.ver-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.ver-num { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 500; color: var(--text-main); }
+.ver-note { display: block; margin-left: 0; margin-top: 2px; font-family: var(--font-sans); font-size: 0.7rem; font-weight: 500; color: var(--text-muted); }
+
+/* Region tag on each card and in search results: Export = amber, GDPR = blue */
+.ver-region { font-size: 0.68rem; font-weight: 600; color: var(--text-muted); padding: 2px 7px; border-radius: var(--r-chip); text-transform: none; letter-spacing: 0; }
+.ver-region[data-region="Export"] { color: var(--c-export); background: var(--c-export-soft); }
+.ver-region[data-region="GDPR"] { color: var(--c-gdpr); background: var(--c-gdpr-soft); }
+.search-item .ver-region { font-size: 0.66rem; }
+
+.ver-meta { display: grid; gap: 4px; margin: 0; }
+.ver-meta div { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: baseline; font-size: 0.75rem; }
+.ver-meta dt, .ver-meta dd { display: block; margin: 0; }
+.ver-meta dt { color: var(--text-muted); }
+.ver-meta dd { color: var(--text-main); font-variant-numeric: tabular-nums; }
+
+.ver-actions { display: flex; flex-direction: column; gap: 4px; }
+
+/* Download buttons: full width. The arrow is an SVG mask, so it does not depend on font glyphs. */
+.wiki-body .ver-card .dl-btn {
+  display: flex; align-items: center; justify-content: flex-start; gap: 6px;
+  width: 100%; box-sizing: border-box; text-align: left; white-space: nowrap;
+  padding: 7px 10px; margin: 0;
+  background: var(--bg-hover); border: 1px solid var(--border); border-radius: var(--r-control);
+  color: var(--text-main); font-size: 0.8rem; font-weight: 600; text-decoration: none;
+}
+.wiki-body .ver-card .dl-btn::after {
+  content: ''; flex: none; width: 12px; height: 12px; color: var(--text-muted);
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v12m0 0-5-5m5 5 5-5M5 21h14' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v12m0 0-5-5m5 5 5-5M5 21h14' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.wiki-body .ver-card .dl-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+.wiki-body .ver-card .dl-btn:hover::after { color: var(--yellow); }
+
+/* Phone header: shorter, so the search has room */
+@media (max-width: 600px) {
+  /* On phones the logo is the brand. The name stays for screen readers but takes no space. */
+  .brand-mark { width: 40px; height: 40px; }
+  .brand-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .brand-sub { display: none; }
+  .search-kbd { display: none !important; }
+  .search-wrapper { min-width: 150px; }
+}
+
+/* Focus: the selected filter keeps a light outline */
+/* Highlight for a card opened from search (see .ver-card.hit) */
