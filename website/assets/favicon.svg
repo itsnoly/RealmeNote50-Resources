@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- Colours follow the system theme, like the site: dark tile on dark, light tile on light -->
+  <style>
+    .tile { fill: #1f1f23; stroke: #3a3a43; }
+    .export { fill: #ffc916; }
+    .gdpr { fill: #7fa8ff; fill-opacity: 0.85; mix-blend-mode: screen; }
+    @media (prefers-color-scheme: light) {
+      .tile { fill: #f1f1f3; stroke: #cfcfd6; }
+      .export { fill: #a16207; }
+      .gdpr { fill: #2563eb; fill-opacity: 0.8; mix-blend-mode: normal; }
+    }
+  </style>
+  <rect class="tile" x="1" y="1" width="94" height="94" rx="21" stroke-width="2"/>
+  <circle class="export" cx="39" cy="48" r="20"/>
+  <circle class="gdpr" cx="57" cy="48" r="20"/>
+</svg>

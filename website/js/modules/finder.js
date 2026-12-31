@@ -6,8 +6,8 @@ const normalize = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 // Builds one flat list of searchable versions from the three data files.
 export function buildIndex({ boot, firmware, ota }) {
   const items = boot.versions.map((v) => ({
-    page: 'boot-recovery',
-    pageTitle: 'Boot & Recovery',
+    page: 'boot-images',
+    pageTitle: 'Boot images',
     version: v.version,
     region: v.region,
     android: v.android,
@@ -16,7 +16,7 @@ export function buildIndex({ boot, firmware, ota }) {
     items.push({ page: 'firmware', pageTitle: 'Firmware', version: f.version, region: f.region, android: f.android });
   }
   for (const p of ota.packages) {
-    items.push({ page: 'ota-packages', pageTitle: 'OTA Packages', version: p.version, region: p.region, android: p.android });
+    items.push({ page: 'ota-updates', pageTitle: 'OTA updates', version: p.version, region: p.region, android: p.android });
   }
   return items;
 }

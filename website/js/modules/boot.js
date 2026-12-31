@@ -1,4 +1,4 @@
-// Boot & Recovery page: builds version cards from data/boot-recovery.json. No DOM.
+// Boot images page (file: boot-images.json): builds version cards. No DOM.
 import { escapeHtml } from './text.js';
 import { renderGroups } from './cards.js';
 
@@ -16,8 +16,8 @@ function bootCard(v) {
             <span class="ver-region" data-region="${escapeHtml(v.region)}">${escapeHtml(v.region)}</span>
           </div>
           <div class="ver-actions">
-            <a class="dl-btn" href="${escapeHtml(v.boot)}" target="_blank" rel="noopener noreferrer">boot.zip</a>
-            <a class="dl-btn" href="${escapeHtml(v.vendor_boot)}" target="_blank" rel="noopener noreferrer">vendor_boot.zip</a>
+            <a class="dl-btn" href="${escapeHtml(v.boot)}" data-download>boot.zip</a>
+            <a class="dl-btn" href="${escapeHtml(v.vendor_boot)}" data-download>vendor_boot.zip</a>
           </div>
         </div>`;
 }

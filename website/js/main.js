@@ -5,22 +5,24 @@ import { renderFirmwareCards } from './modules/firmware.js';
 import { buildIndex, searchVersions } from './modules/finder.js';
 import { parseHash, buildHash } from './modules/route.js';
 import * as view from './modules/view.js';
+import { downloadInBackground } from './modules/download.js';
+import { planSwitch, preloadOrder } from './modules/tabs.js';
 
 const SEARCH_DEBOUNCE_MS = 120;
 
 // Menu pages, in order. The first one opens when the URL names no valid page.
 // items(data) returns a page's version list. Used for the count.
 const PAGES = [
-  { id: 'boot-recovery', title: 'Boot & Recovery', url: './data/boot-recovery.json', items: (d) => d.versions },
+  { id: 'boot-images', title: 'Boot images', url: './data/boot-images.json', items: (d) => d.versions },
   { id: 'firmware', title: 'Firmware', url: './data/firmware.json', items: (d) => d.firmware },
-  { id: 'ota-packages', title: 'OTA Packages', url: './data/ota-packages.json', items: (d) => d.packages },
+  { id: 'ota-updates', title: 'OTA updates', url: './data/ota-updates.json', items: (d) => d.packages },
 ];
 // Each page is JSON drawn as cards. OTA packages reuse the firmware card layout.
 const PAGE_RENDERERS = {
-  'boot-recovery': renderBootCards,
+  'boot-images': renderBootCards,
   firmware: renderFirmwareCards,
-  'ota-packages': (data, filter) =>
-    renderFirmwareCards({ firmware: data.packages }, filter, 'No OTA packages match this filter.'),
+  'ota-updates': (data, filter) =>
+    renderFirmwareCards({ firmware: data.packages }, filter, 'No OTA updates match this filter.'),
 };
 
 const NO_FILTER = { android: 'all', region: 'all' };
@@ -69,13 +71,22 @@ function renderCurrentPage() {
 }
 
 // Draws a page. Does not change the URL: callers do that.
+// A page already in memory is drawn at once, with no fetch and no hiding of the results bar, so the list does not jump.
 async function loadPage(id) {
   const page = pageById(id);
+  const plan = planSwitch(state.dataById, page.id);
   state.currentId = page.id;
 
   view.renderNav(dom, state.pages, state.currentId, hashFor);
+  if (plan.resetScroll) dom.wikiCard.scrollTop = 0;
+  if (!plan.fetch) {
+    renderCurrentPage();
+    return;
+  }
+
+  // Only a page not loaded yet shows the loading bar while its data is fetched.
+  view.showLoading(dom);
   view.updateResults(dom, null);
-  // Show the loading bar while the page data is fetched.
 
   try {
     const { text } = await fetchPageData(page);
@@ -110,6 +121,15 @@ function onUrlChange() {
   const { id, filter } = parseHash(location.hash, PAGE_IDS);
   const targetId = id || state.pages[0].id;
   const sameFilter = filter.android === state.filter.android && filter.region === state.filter.region;
+  // An old link (#boot-recovery) is rewritten to the new name, so the address bar shows the current one.
+  const wanted = buildHash(targetId, filter);
+  if (location.hash !== wanted) {
+    try {
+      history.replaceState(null, '', wanted);
+    } catch {
+      // Some embedded browsers block the History API. The page still works.
+    }
+  }
   // Same page and filter already on screen: nothing to redraw.
   if (targetId === state.currentId && sameFilter) return;
 
@@ -121,9 +141,9 @@ function onUrlChange() {
 // Version data for search: all three files, read once at start-up.
 async function loadIndex() {
   const [boot, firmware, ota] = await Promise.all([
-    fetch('./data/boot-recovery.json', { cache: 'no-cache' }).then((r) => r.json()),
+    fetch('./data/boot-images.json', { cache: 'no-cache' }).then((r) => r.json()),
     fetch('./data/firmware.json', { cache: 'no-cache' }).then((r) => r.json()),
-    fetch('./data/ota-packages.json', { cache: 'no-cache' }).then((r) => r.json()),
+    fetch('./data/ota-updates.json', { cache: 'no-cache' }).then((r) => r.json()),
   ]);
   state.index = buildIndex({ boot, firmware, ota });
 }
@@ -157,6 +177,13 @@ function bindEvents() {
   dom.wikiBody.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-retry]');
     if (btn) loadPage(btn.dataset.retry);
+
+    // Download links save the file in place: the page stays, and no tab opens.
+    const download = e.target.closest('[data-download]');
+    if (download) {
+      e.preventDefault();
+      downloadInBackground(download.href);
+    }
   });
 
   // Tabs are real links (#page), so history, middle-click and copy-link work without custom routing.
@@ -249,6 +276,18 @@ function bindEvents() {
   });
 }
 
+// Loads the other pages in the background, so tab switches do not wait for the network.
+async function preloadPages(startId) {
+  for (const id of preloadOrder(state.pages, startId)) {
+    if (state.dataById[id] !== undefined) continue;
+    try {
+      state.dataById[id] = (await fetchPageData(pageById(id))).text;
+    } catch (err) {
+      console.warn(`Could not preload ${id}: ${err.message}`); // loadPage fetches it again when opened
+    }
+  }
+}
+
 async function init() {
   bindEvents();
 
@@ -261,6 +300,7 @@ async function init() {
   const startId = id || state.pages[0].id;
   await loadPage(startId);
   writeUrl(startId, 'replace');
+  preloadPages(startId); // not awaited: the other pages load in the background
 }
 
 init();

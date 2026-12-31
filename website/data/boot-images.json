@@ -1,6 +1,13 @@
 {
  "versions": [
   {
+   "version": "H.11",
+   "region": "Export",
+   "android": "15",
+   "boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.11/boot.zip",
+   "vendor_boot": "https://github.com/itsnoly/RealmeNote50-Resources/raw/refs/heads/main/boot-recovery/Android-15/Export/H.11/vendor_boot.zip"
+  },
+  {
    "version": "H.10",
    "region": "Export",
    "android": "15",

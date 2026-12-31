@@ -22,7 +22,7 @@ function firmwareCard(f) {
             <div><dt>Size</dt><dd>${escapeHtml(f.size)}</dd></div>
           </dl>
           <div class="ver-actions">
-            <a class="dl-btn" href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer">Download</a>
+            <a class="dl-btn" href="${escapeHtml(f.url)}" data-download>Download</a>
           </div>
         </div>`;
 }

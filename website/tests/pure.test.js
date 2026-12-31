@@ -12,10 +12,10 @@ test('escapeHtml escapes dangerous characters', () => {
 
 // ---- finder.js (search)
 const ITEMS = [
-  { page: 'boot-recovery', pageTitle: 'Boot & Recovery', version: 'H.10', region: 'Export', android: '15' },
+  { page: 'boot-images', pageTitle: 'Boot images', version: 'H.10', region: 'Export', android: '15' },
   { page: 'firmware', pageTitle: 'Firmware', version: 'H.1', region: 'GDPR', android: '15' },
   { page: 'firmware', pageTitle: 'Firmware', version: 'C.78', region: 'Export', android: '14' },
-  { page: 'boot-recovery', pageTitle: 'Boot & Recovery', version: 'A.12', region: 'GDPR', android: '13' },
+  { page: 'boot-images', pageTitle: 'Boot images', version: 'A.12', region: 'GDPR', android: '13' },
 ];
 const versions = (list) => list.map((r) => r.version);
 
@@ -49,7 +49,7 @@ test('buildIndex lists boot, firmware and OTA versions with their page', () => {
   });
   assert.deepEqual(
     index.map((i) => [i.page, i.version, i.pageTitle]),
-    [['boot-recovery', 'H.10', 'Boot & Recovery'], ['firmware', 'C.78', 'Firmware'], ['ota-packages', 'H.11', 'OTA Packages']]
+    [['boot-images', 'H.10', 'Boot images'], ['firmware', 'C.78', 'Firmware'], ['ota-updates', 'H.11', 'OTA updates']]
   );
 });
 
@@ -81,7 +81,7 @@ test('an empty filter shows the given message, escaped', () => {
 
 // ---- route.js (page and filter in the URL)
 import { parseHash, buildHash } from '../js/modules/route.js';
-const PAGE_IDS = ['boot-recovery', 'firmware', 'ota-packages'];
+const PAGE_IDS = ['boot-images', 'firmware', 'ota-updates'];
 
 test('parseHash reads the page and the filter from the hash', () => {
   assert.deepEqual(parseHash('#firmware?android=14&region=GDPR', PAGE_IDS), {
@@ -92,7 +92,7 @@ test('parseHash reads the page and the filter from the hash', () => {
 
 test('parseHash without a filter means all', () => {
   assert.deepEqual(parseHash('#ota-packages', PAGE_IDS), {
-    id: 'ota-packages',
+    id: 'ota-updates',
     filter: { android: 'all', region: 'all' },
   });
 });
@@ -112,5 +112,13 @@ test('buildHash leaves out filters that are set to all', () => {
 
 test('buildHash and parseHash give back the same page and filter', () => {
   const filter = { android: '13', region: 'Export' };
-  assert.deepEqual(parseHash(buildHash('boot-recovery', filter), PAGE_IDS), { id: 'boot-recovery', filter });
+  assert.deepEqual(parseHash(buildHash('boot-images', filter), PAGE_IDS), { id: 'boot-images', filter });
+});
+
+test('an old link (#boot-recovery, #ota-packages) opens the renamed page and keeps its filter', () => {
+  assert.deepEqual(parseHash('#boot-recovery?android=14', PAGE_IDS), {
+    id: 'boot-images',
+    filter: { android: '14', region: 'all' },
+  });
+  assert.equal(parseHash('#ota-packages', PAGE_IDS).id, 'ota-updates');
 });

@@ -282,7 +282,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   .link-btn, .jump-btn { font-size: 0.74rem; padding: 3px 7px; }
 }
 
-/* Version cards: Boot & Recovery, Firmware, OTA Packages */
+/* Version cards: Boot images, Firmware, OTA updates */
 /* Loading: one large indeterminate bar, shown while a page's data loads */
 .loading { margin: 32px 0; height: 12px; border-radius: 999px; background: var(--bg-elevated); overflow: hidden; }
 .loading-bar { height: 100%; width: 40%; border-radius: inherit; background: var(--yellow); animation: loading-slide 1.2s ease-in-out infinite; }
@@ -369,3 +369,23 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 
 /* Focus: the selected filter keeps a light outline */
 /* Highlight for a card opened from search (see .ver-card.hit) */
+
+/* GitHub wiki link at the right end of the top bar. The icon is a mask, so it takes the theme's text colour. */
+.wiki-link {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 12px; box-sizing: border-box;
+  background: var(--bg-control); border: 1px solid var(--border); border-radius: var(--r-control);
+  color: var(--text-main); font-size: 0.85rem; font-weight: 600; text-decoration: none;
+}
+.wiki-link:hover { background: var(--bg-hover); border-color: var(--text-muted); }
+.wiki-link:focus-visible { outline: 2px solid var(--yellow-ring); outline-offset: 2px; }
+.wiki-icon {
+  flex: none; width: 18px; height: 18px; background-color: var(--text-main);
+  -webkit-mask: url("assets/github-mark.svg") center / contain no-repeat;
+          mask: url("assets/github-mark.svg") center / contain no-repeat;
+}
+.wiki-link:hover .wiki-icon { background-color: var(--yellow); }
+@media (max-width: 600px) {
+  .wiki-link { width: 36px; padding: 0; justify-content: center; }
+  .wiki-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

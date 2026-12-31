@@ -35,13 +35,13 @@ def navigation(b):
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.goto(BASE, wait_until="networkidle"); pg.wait_for_selector(".ver-card")
-    check("start: URL gets the first page", pg.url.endswith("#boot-recovery"), pg.url)
+    check("start: URL gets the first page", pg.url.endswith("#boot-images"), pg.url)
 
     pg.click("a.nav-item:has-text('Firmware')"); pg.wait_for_selector("h2:has-text('Android')")
     check("tabs are links", pg.get_attribute("a.nav-item:has-text('Firmware')", "href") == "#firmware")
     check("Firmware tab opens", pg.url.endswith("#firmware"), pg.url)
     pg.go_back(); pg.wait_for_timeout(400)
-    check("Back returns to the previous page (still on the site)", pg.url.endswith("#boot-recovery") and "localhost" in pg.url, pg.url)
+    check("Back returns to the previous page (still on the site)", pg.url.endswith("#boot-images") and "localhost" in pg.url, pg.url)
     pg.go_forward(); pg.wait_for_timeout(400)
     check("Forward returns to Firmware", pg.url.endswith("#firmware"), pg.url)
 
@@ -60,7 +60,7 @@ def navigation(b):
 def search(b):
     print("-- search")
     pg = b.new_page(viewport={"width": 1280, "height": 800})
-    pg.goto(BASE + "#boot-recovery", wait_until="networkidle"); pg.wait_for_selector(".ver-card")
+    pg.goto(BASE + "#boot-images", wait_until="networkidle"); pg.wait_for_selector(".ver-card")
     before = pg.evaluate("history.length")
     pg.click("#searchInput"); pg.keyboard.type("H.10", delay=40); pg.wait_for_timeout(350)
     check("typing does not add history entries", before == pg.evaluate("history.length"))
@@ -106,7 +106,7 @@ def error_and_retry(b):
 def results_bar(b):
     print("-- results bar: count, clear, jump, back to top")
     pg = b.new_page(viewport={"width": 1280, "height": 800})
-    pg.goto(BASE + "#boot-recovery", wait_until="networkidle"); pg.wait_for_selector(".ver-card")
+    pg.goto(BASE + "#boot-images", wait_until="networkidle"); pg.wait_for_selector(".ver-card")
     check("count shows the total", pg.inner_text("#resultsCount") == "81 versions", pg.inner_text("#resultsCount"))
     check("jump links list the Android versions", pg.eval_on_selector_all(".jump-btn", "els => els.map(e => e.textContent)") == ["15", "14", "13"])
     check("Clear filters is hidden without a filter", not pg.is_visible("#clearFilters"))

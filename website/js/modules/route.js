@@ -2,6 +2,9 @@
 // Example: #firmware?android=14&region=GDPR. A filter set to 'all' is left out of the URL.
 
 const ANDROID_VALUES = ['15', '14', '13'];
+
+// Page ids before the rename. Old links still open the renamed page; the URL is rewritten to the new id.
+const LEGACY_IDS = { 'boot-recovery': 'boot-images', 'ota-packages': 'ota-updates' };
 const REGION_VALUES = ['Export', 'GDPR'];
 
 // Reads the hash. Unknown pages or filter values are ignored; id is null for an unknown page.
@@ -12,12 +15,16 @@ export function parseHash(hash, pageIds) {
   const android = params.get('android');
   const region = params.get('region');
   return {
-    id: pageIds.includes(pageId) ? pageId : null,
+    id: pageIds.includes(resolved(pageId)) ? resolved(pageId) : null,
     filter: {
       android: ANDROID_VALUES.includes(android) ? android : 'all',
       region: REGION_VALUES.includes(region) ? region : 'all',
     },
   };
+}
+
+function resolved(pageId) {
+  return Object.hasOwn(LEGACY_IDS, pageId) ? LEGACY_IDS[pageId] : pageId;
 }
 
 // Builds the hash for a page and filter. Filters set to 'all' are not written.

@@ -1,7 +1,7 @@
 [
   {
     "dir": "boot-recovery/Android-15/Export/H.10",
-    "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-a5233d7f0b6b1dbd79551f96692b7a94/ota/26/11/16/775b79ad-fcf6-4638-b1af-275726f991a5.zip",
+    "url": "https://gauss-opexcostmanual-sg.allawnofs.com/ota/26/11/16/775b79ad-fcf6-4638-b1af-275726f991a5.zip",
     "updated_at": "2026-12-23T20:13:26Z",
     "files": {
       "boot.zip": {
@@ -45,7 +45,7 @@
   },
   {
     "dir": "boot-recovery/Android-15/GDPR/H.10",
-    "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-b7188f2cc41b7c92bb45977ef34b1770/ota/26/11/16/fb175360-4d30-475a-b480-5c7f742d898a.zip",
+    "url": "https://gauss-opexcostmanual-sg.allawnofs.com/ota/26/11/16/fb175360-4d30-475a-b480-5c7f742d898a.zip",
     "updated_at": "2026-12-23T20:16:28Z",
     "files": {
       "boot.zip": {
@@ -67,7 +67,7 @@
   },
   {
     "dir": "boot-recovery/Android-15/GDPR/H.11",
-    "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-77f28e44bbc6b91c38483994af2e1b2a/ota/26/11/30/07811890-4415-4a9b-a784-8a217c3094f1.zip",
+    "url": "https://gauss-opexcostmanual-sg.allawnofs.com/ota/26/11/30/07811890-4415-4a9b-a784-8a217c3094f1.zip",
     "updated_at": "2026-12-28T11:48:08Z",
     "files": {
       "boot.zip": {
