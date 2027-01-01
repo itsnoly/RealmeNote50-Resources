@@ -389,3 +389,55 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   .wiki-link { width: 36px; padding: 0; justify-content: center; }
   .wiki-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* SHA-256 icon on a version card, next to its region tag */
+.ver-tools { display: flex; align-items: center; gap: 6px; flex: none; }
+.sha-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 20px; padding: 0; box-sizing: border-box;
+  background: var(--bg-control); border: 1px solid var(--border); border-radius: var(--r-control);
+  color: var(--text-secondary); cursor: pointer;
+}
+.sha-btn svg { width: 13px; height: 13px; }
+.sha-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+.sha-btn:focus-visible { outline: 2px solid var(--yellow-ring); outline-offset: 2px; }
+
+/* SHA-256 dialog: the browser's native dialog, styled with the site's colours */
+.sha-dialog {
+  margin: auto; /* the site resets margins to 0; this keeps the dialog centred */
+  width: min(480px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto;
+  padding: 0; border: 1px solid var(--panel-border); border-radius: var(--r-panel);
+  background: var(--panel-bg); color: var(--text-main); box-shadow: 0 16px 48px var(--shadow);
+}
+.sha-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.sha-body { padding: 16px 18px 18px; }
+.sha-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.sha-head h2 { margin: 0; font-size: 1rem; border: 0; padding: 0; color: var(--text-main); }
+.sha-close {
+  background: none; border: 0; padding: 2px 8px; border-radius: var(--r-chip);
+  color: var(--text-muted); font-size: 1.3rem; line-height: 1; cursor: pointer;
+}
+.sha-close:hover { color: var(--text-main); background: var(--bg-hover); }
+.sha-close:focus-visible { outline: 2px solid var(--yellow-ring); outline-offset: 2px; }
+.sha-intro { margin: 0 0 14px; font-size: 0.85rem; line-height: 1.55; color: var(--text-secondary); }
+
+.sha-file { border-top: 1px solid var(--border); padding: 12px 0 4px; }
+.sha-file-head {
+  display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+  font-size: 0.8rem; font-weight: 600; color: var(--text-main);
+}
+.sha-size { font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.sha-zip { font-weight: 400; color: var(--text-muted); }
+.sha-value-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.sha-value {
+  font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.5; color: var(--text-secondary);
+  word-break: break-all; user-select: all;
+}
+.sha-dialog .copy-btn {
+  font: inherit; font-size: 0.72rem; font-weight: 600; line-height: 1.4; white-space: nowrap;
+  padding: 3px 9px; background: var(--bg-control); color: var(--text-secondary);
+  border: 1px solid var(--border); border-radius: var(--r-chip); cursor: pointer;
+}
+.sha-dialog .copy-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+.sha-dialog .copy-btn:focus-visible { outline: 2px solid var(--yellow-ring); outline-offset: 2px; }
+.sha-dialog .copy-btn.copied { color: var(--yellow); border-color: var(--yellow-line); }

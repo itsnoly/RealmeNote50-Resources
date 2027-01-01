@@ -11,7 +11,9 @@ Run (the site must be served first, e.g. `python3 -m http.server 8765` in the pr
 
 Exit code is 1 when any check fails.
 """
+import json
 import os
+import pathlib
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -27,6 +29,22 @@ def check(name, ok, detail=""):
 
 def scroll_top(pg):
     return pg.evaluate("document.getElementById('wikiCard').scrollTop")
+
+
+def group_top(pg, android):
+    # Where the Android group starts inside the scrolling list (not the page).
+    return pg.evaluate("""a => {
+        const card = document.getElementById('wikiCard');
+        const sec = document.querySelector(`.ver-group[data-android="${a}"]`);
+        return sec.getBoundingClientRect().top - card.getBoundingClientRect().top + card.scrollTop;
+    }""", android)
+
+
+# The total comes from the data file, so adding versions does not break this check.
+BOOT_DATA = pathlib.Path(__file__).resolve().parents[2] / "data" / "boot-images.json"
+TOTAL_VERSIONS = len(json.loads(BOOT_DATA.read_text(encoding="utf-8"))["versions"])
+# A jump lands on the group, under the sticky header (about 52 px at most).
+TOP_TOLERANCE = 80
 
 
 def navigation(b):
@@ -107,18 +125,24 @@ def results_bar(b):
     print("-- results bar: count, clear, jump, back to top")
     pg = b.new_page(viewport={"width": 1280, "height": 800})
     pg.goto(BASE + "#boot-images", wait_until="networkidle"); pg.wait_for_selector(".ver-card")
-    check("count shows the total", pg.inner_text("#resultsCount") == "81 versions", pg.inner_text("#resultsCount"))
+    check("count shows the total", pg.inner_text("#resultsCount") == f"{TOTAL_VERSIONS} versions", pg.inner_text("#resultsCount"))
     check("jump links list the Android versions", pg.eval_on_selector_all(".jump-btn", "els => els.map(e => e.textContent)") == ["15", "14", "13"])
     check("Clear filters is hidden without a filter", not pg.is_visible("#clearFilters"))
     pg.click("#regionSeg button[data-region='GDPR']"); pg.wait_for_timeout(150)
-    check("count shows the filtered total", "of 81 versions" in pg.inner_text("#resultsCount"), pg.inner_text("#resultsCount"))
+    check("count shows the filtered total", f"of {TOTAL_VERSIONS} versions" in pg.inner_text("#resultsCount"), pg.inner_text("#resultsCount"))
     pg.click("#clearFilters"); pg.wait_for_timeout(150)
-    check("Clear filters resets the filter and the URL", pg.inner_text("#resultsCount") == "81 versions" and "region" not in pg.url, pg.url)
+    check("Clear filters resets the filter and the URL", pg.inner_text("#resultsCount") == f"{TOTAL_VERSIONS} versions" and "region" not in pg.url, pg.url)
     pg.evaluate("document.getElementById('wikiCard').scrollTop = 1500"); pg.wait_for_timeout(200)
     check("Back to top appears after scrolling", pg.is_visible("#backTop"))
     pg.click("[data-jump='14']"); pg.wait_for_timeout(900)
-    check("jump to Android 14 moves the list", 1000 < scroll_top(pg) < 2600, str(int(scroll_top(pg))))
-    pg.click("#backTop"); pg.wait_for_timeout(900)
+    gap = abs(scroll_top(pg) - group_top(pg, "14"))
+    check("jump to Android 14 lands on its group", gap < TOP_TOLERANCE, f"scroll {int(scroll_top(pg))}, gap {int(gap)}px")
+    pg.click("#backTop")
+    # Smooth scroll: wait until it arrives (a longer list takes longer), up to 4 s.
+    try:
+        pg.wait_for_function("document.getElementById('wikiCard').scrollTop < 5", timeout=4000)
+    except Exception:
+        pass
     check("Back to top returns to the start of the list", scroll_top(pg) < 5, str(int(scroll_top(pg))))
     check("the page itself never scrolls", pg.evaluate("document.documentElement.scrollHeight <= window.innerHeight"))
     pg.close()

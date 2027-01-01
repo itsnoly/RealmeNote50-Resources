@@ -83,5 +83,16 @@
     </main>
   </div>
   <button type="button" class="back-top" id="backTop" hidden>Back to top</button>
+
+  <dialog id="shaDialog" class="sha-dialog" aria-labelledby="shaTitle">
+    <div class="sha-body">
+      <div class="sha-head">
+        <h2 id="shaTitle"></h2>
+        <button type="button" class="sha-close" data-close aria-label="Close">&times;</button>
+      </div>
+      <p class="sha-intro">Each hash is of the .img file inside the zip, not the zip itself. Unzip first, then compare: if they match, the file is complete and unchanged. It does not prove the source is safe.</p>
+      <div id="shaFiles"></div>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -6,6 +6,7 @@ import { buildIndex, searchVersions } from './modules/finder.js';
 import { parseHash, buildHash } from './modules/route.js';
 import * as view from './modules/view.js';
 import { downloadInBackground } from './modules/download.js';
+import { copyText } from './modules/clipboard.js';
 import { planSwitch, preloadOrder } from './modules/tabs.js';
 
 const SEARCH_DEBOUNCE_MS = 120;
@@ -36,6 +37,7 @@ const state = {
   index: [],
   results: [],
   active: -1,
+  shaTrigger: null, // the icon that opened the SHA-256 dialog
 };
 
 const dom = view.getDom();
@@ -162,6 +164,24 @@ function clearSearch() {
   view.showSearch(dom, '', [], -1);
 }
 
+// Opens the SHA-256 dialog with the data stored on the icon.
+function openShaDialog(btn) {
+  state.shaTrigger = btn;
+  view.fillShaDialog(dom, JSON.parse(btn.dataset.sha));
+  dom.shaDialog.showModal();
+}
+
+// Copies a sha256. The button says "Copied" for a moment, or "Copy failed" if the browser refuses.
+async function copyHash(btn) {
+  const ok = await copyText(btn.dataset.copy);
+  btn.textContent = ok ? 'Copied' : 'Copy failed';
+  btn.classList.toggle('copied', ok);
+  setTimeout(() => {
+    btn.textContent = 'Copy';
+    btn.classList.remove('copied');
+  }, 1500);
+}
+
 // Opens a search result: applies its filter, loads its page, then highlights its card.
 async function openResult(i) {
   const item = state.results[i];
@@ -184,7 +204,24 @@ function bindEvents() {
       e.preventDefault();
       downloadInBackground(download.href);
     }
+
+    // The icon on a card opens the SHA-256 dialog for that version.
+    const sha = e.target.closest('[data-sha-open]');
+    if (sha) openShaDialog(sha);
+
+    // Copy buttons next to a sha256 copy the full value.
+    const copy = e.target.closest('[data-copy]');
+    if (copy) copyHash(copy);
   });
+
+  // Dialog: the close button or a click on the dimmed background closes it (Escape works natively).
+  // Closing gives focus back to the icon that opened it.
+  dom.shaDialog.addEventListener('click', (e) => {
+    if (e.target === dom.shaDialog || e.target.closest('[data-close]')) dom.shaDialog.close();
+    const copy = e.target.closest('[data-copy]');
+    if (copy) copyHash(copy);
+  });
+  dom.shaDialog.addEventListener('close', () => state.shaTrigger?.focus());
 
   // Tabs are real links (#page), so history, middle-click and copy-link work without custom routing.
   // Page changes arrive through hashchange (see onUrlChange).

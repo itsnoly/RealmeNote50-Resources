@@ -28,6 +28,9 @@ export function getDom() {
     regionSeg: $('regionSeg'),
     helpBtn: $('helpBtn'),
     filterHelp: $('filterHelp'),
+    shaDialog: $('shaDialog'),
+    shaTitle: $('shaTitle'),
+    shaFiles: $('shaFiles'),
   };
 }
 
@@ -43,6 +46,25 @@ export function showError(dom, pageId) {
     '<p>Check your internet connection and try again.</p>' +
     `<button class="retry-btn" type="button" data-retry="${escapeHtml(pageId)}">Try again</button>` +
     '</div>';
+}
+
+// Fills the SHA-256 dialog with one version's files. main.js opens it.
+export function fillShaDialog(dom, model) {
+  dom.shaTitle.textContent = model.title;
+  dom.shaFiles.innerHTML = model.files.map(shaFileHtml).join('');
+}
+
+function shaFileHtml(f) {
+  const sha = escapeHtml(f.sha256);
+  const name = escapeHtml(f.name);
+  return `
+      <div class="sha-file">
+        <div class="sha-file-head"><span>${name} <span class="sha-zip">in ${escapeHtml(f.zip)}</span></span><span class="sha-size">${escapeHtml(f.size)}</span></div>
+        <div class="sha-value-row">
+          <code class="sha-value">${sha}</code>
+          <button type="button" class="copy-btn" data-copy="${sha}" aria-label="Copy the SHA-256 of ${name}">Copy</button>
+        </div>
+      </div>`;
 }
 
 export function renderBody(dom, html) {
